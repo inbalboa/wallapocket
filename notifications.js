@@ -43,7 +43,10 @@ export class NotificationManager {
         this._source.addNotification(notification);
     }
 
-    showError(message) {
+    showError(message, {optional = false} = {}) {
+        if (optional && !this._settings.get_boolean('show-notifications'))
+            return;
+
         const notification = this._createNotification({
             title: _('Error'),
             body: message,

@@ -170,7 +170,7 @@ class WallapocketPanelIndicator extends PanelMenu.Button {
                 return;
 
             console.error('Failed to fetch articles:', e);
-            this._notifications.showError(_('Failed to fetch articles'));
+            this._notifications.showError(_('Failed to fetch articles'), {optional: true});
         }
     }
 

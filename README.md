@@ -54,7 +54,7 @@ A GNOME Shell extension that provides quick access to your Wallabag articles dir
 
 ### Quick Save
 
-1. Click the "Quick save" option in the menu
+1. Click the "Wallabag it!" option in the menu
 2. Enter the URL of the article you want to save
 3. Optionally provide a custom title
 4. Click "Save" to add the article to your Wallabag instance
@@ -72,4 +72,3 @@ This project is licensed under the GPL-3.0-or-later License - see the [LICENSE](
 ## Acknowledgments
 
 [Wallabag](https://www.wallabag.org/) for the nice read-it-later service which I can use after the Pocket sunset.
-

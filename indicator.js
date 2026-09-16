@@ -118,7 +118,7 @@ class WallapocketPanelIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         this._addActionItem(_('Refresh'), () => this._refreshArticles());
-        this._addActionItem(_('Quick save'), () => this._showQuickSaveDialog());
+        this._addActionItem(_('Wallabag it!'), () => this._showQuickSaveDialog());
         this._addActionItem(_('Open Wallabag'), () => Gio.AppInfo.launch_default_for_uri(this._serverUrl, null));
 
         this._refreshArticles(true);

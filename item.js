@@ -30,14 +30,13 @@ class WallapocketArticleMenuItem extends PopupMenu.PopupBaseMenuItem {
         this._dialog = null;
 
         const mainBox = new St.BoxLayout({
-            vertical: false,
             x_expand: true,
             style_class: 'popup-menu-item-box',
         });
         this.add_child(mainBox);
 
         const contentBox = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
             style: 'spacing: 4px;',
         });
@@ -57,7 +56,6 @@ class WallapocketArticleMenuItem extends PopupMenu.PopupBaseMenuItem {
         }));
 
         const actionsBox = new St.BoxLayout({
-            vertical: false,
             x_align: Clutter.ActorAlign.END,
             style: 'spacing: 4px;',
         });

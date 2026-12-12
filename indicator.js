@@ -55,6 +55,12 @@ class WallapocketPanelIndicator extends PanelMenu.Button {
             this._setupAutoRefresh();
         });
 
+        // GLib timers run on the monotonic clock, which stops during suspend: catch up once the network is back after resume
+        this._networkConnection = Gio.NetworkMonitor.get_default().connect('network-changed', (_monitor, available) => {
+            if (available && this._refreshInterval > 0 && Date.now() - this._lastUpdateTime >= this._refreshInterval * MILLISECONDS_PER_MINUTE)
+                this._refreshArticles();
+        });
+
         this._setupAutoRefresh();
     }
 
@@ -68,6 +74,8 @@ class WallapocketPanelIndicator extends PanelMenu.Button {
             this._settings.disconnect(this._settingsConnection);
             this._settingsConnection = null;
         }
+
+        Gio.NetworkMonitor.get_default().disconnect(this._networkConnection);
 
         if (this._dialog) {
             this._dialog.destroy();
@@ -143,7 +151,8 @@ class WallapocketPanelIndicator extends PanelMenu.Button {
         }
         try {
             const updateTime = Date.now();
-            const newArticles = await this._api.getRecentArticles(this._lastUpdateTime);
+            const since = this._lastUpdateTime;
+            const newArticles = await this._api.getRecentArticles(since);
             this._lastUpdateTime = updateTime;
             let deletedUrls = [];
             if (this._articles.length > 0) {
@@ -158,7 +167,7 @@ class WallapocketPanelIndicator extends PanelMenu.Button {
                 addedArticles = newArticles.filter(a => !existingIds.has(a.id));
                 this._articles = [...addedArticles, ...this._articles];
 
-                if (!force)
+                if (since !== null)
                     addedArticles.forEach(a => this._notifications.showArticleNotification(a));
             }
             if (force || addedArticles.length > 0 || deletedUrls.length > 0) {
